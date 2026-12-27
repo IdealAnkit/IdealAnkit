@@ -67,7 +67,9 @@ const skillCoach = ({ title, color, items }) => {
 };
 
 /* ---------- commit history ---------- */
-const shades = { NONE: '#2d2a1f', FIRST_QUARTILE: '#6e5716', SECOND_QUARTILE: '#a8811a', THIRD_QUARTILE: '#dda820', FOURTH_QUARTILE: '#ffd45c' };
+// One shade each for 0, 1, 2, 3 to 4, and 5 or more contributions in a day.
+const shades = ['#2d2a1f', '#6e5716', '#a8811a', '#dda820', '#ffd45c'];
+const shade = (count) => shades[count > 4 ? 4 : count > 2 ? 3 : count];
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const commits = (cal, phone) => {
   const W = phone ? 400 : 846, weeks = phone ? cal.weeks.slice(-22) : cal.weeks;
@@ -80,7 +82,7 @@ const commits = (cal, phone) => {
     if (m !== before && i < weeks.length - 1) starts.push([i, m]);
     // Each column hops when the front of the train passes under it.
     const delay = r((x / (W + train)) * secs);
-    cells += `<g class="col" style="animation-delay:${delay}s">` + w.contributionDays.map((d) => `<rect x="${r(x)}" y="${r(top + d.weekday * pitch)}" width="${r(cell)}" height="${r(cell)}" rx="${r(cell * 0.24)}" fill="${shades[d.contributionLevel]}"/>`).join('') + '</g>';
+    cells += `<g class="col" style="animation-delay:${delay}s">` + w.contributionDays.map((d) => `<rect x="${r(x)}" y="${r(top + d.weekday * pitch)}" width="${r(cell)}" height="${r(cell)}" rx="${r(cell * 0.24)}" fill="${shade(d.contributionCount)}"/>`).join('') + '</g>';
   });
   // Leave out a month name when the next one would sit on top of it.
   const labels = starts.filter(([i], n) => !starts[n + 1] || starts[n + 1][0] - i > 2).map(([i, m]) => t(left + i * pitch, top - 9, months[m], phone ? 16 : 15, C.dim)).join('');
@@ -169,7 +171,7 @@ if (process.argv[2] === 'assets') {
     leetcode: leet(leetcode), route: routeMap(route, false), 'route-phone': routeMap(route, true), headline: headline(typed, false), 'headline-phone': headline(typed, true),
   });
 } else {
-  const query = `{user(login:"IdealAnkit"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionLevel}}}}
+  const query = `{user(login:"IdealAnkit"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount}}}}
 repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount nodes{languages(first:20){edges{size node{name color}}}}}}}`;
   const res = await fetch('https://api.github.com/graphql', { method: 'POST', headers: { authorization: 'bearer ' + process.env.GITHUB_TOKEN, 'content-type': 'application/json' }, body: JSON.stringify({ query }) });
   const { data, errors } = await res.json();
