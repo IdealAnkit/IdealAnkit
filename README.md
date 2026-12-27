@@ -1,5 +1,7 @@
 <p align="center"><a href="https://idealankit.me"><img src="assets/banner.png" alt="Ankit Kumar, Software Developer and AI Engineer from Bihar, India. Portfolio at idealankit.me" width="846"></a></p>
 
+<p align="center"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/IdealAnkit/IdealAnkit/output/commits-phone.svg"><img src="https://raw.githubusercontent.com/IdealAnkit/IdealAnkit/output/commits.svg" alt="My commit history for the last 12 months" width="846"></picture></p>
+
 # Hi, I'm Ankit
 
 I build web apps, mobile apps, APIs and AI features, then put them online and keep them running. I work as a Software Developer at Pashupatastra Solutions.
@@ -10,8 +12,6 @@ I build web apps, mobile apps, APIs and AI features, then put them online and ke
 <a href="https://leetcode.com/u/IdealAnkit/"><img src="assets/link-leetcode.svg" alt="LeetCode" height="44"></a>
 <a href="mailto:mrankitkumar1530@gmail.com"><img src="assets/link-gmail.svg" alt="Email" height="44"></a>
 </p>
-
-<p align="center"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/IdealAnkit/IdealAnkit/output/commits-phone.svg"><img src="https://raw.githubusercontent.com/IdealAnkit/IdealAnkit/output/commits.svg" alt="My commit history for the last 12 months" width="846"></picture></p>
 
 <p align="center"><picture><source media="(max-width: 600px)" srcset="assets/headline-phone.svg"><img src="assets/headline.svg" alt="I build web apps, mobile apps, APIs and AI features" width="846"></picture></p>
 
