@@ -101,6 +101,37 @@ const commits = (cal, phone) => {
 ${legend}${t(14, ground + 25, 'Updated ' + when, 13, C.dim)}</g>`);
 };
 
+/* ---------- LeetCode year: one square for each active day ---------- */
+const niceDate = (iso, month) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month, year: 'numeric', timeZone: 'UTC' });
+const leetYear = ({ streak, active, checked }, phone) => {
+  // The squares are only true when every day of the year was active. Otherwise the picture must not be drawn.
+  if (active !== 365) throw new Error('leetYear needs a full year of active days');
+  const DAY = 864e5, stop = Date.parse(checked), start = stop - 364 * DAY, first = start - new Date(start).getUTCDay() * DAY;
+  const all = Math.floor((stop - first) / DAY / 7) + 1, skip = phone ? all - 22 : 0, n = all - skip;
+  const W = phone ? 400 : 846, left = phone ? 14 : 48, pitch = (W - left - 14) / n, cell = pitch * 0.8, top = phone ? 112 : 92, H = Math.ceil(top + 7 * pitch + 34), secs = 6;
+  let cells = '';
+  const starts = [];
+  for (let w = skip; w < all; w++) {
+    const x = left + (w - skip) * pitch, sunday = new Date(first + w * 7 * DAY), before = new Date(+sunday - 7 * DAY);
+    if (w === skip || sunday.getUTCMonth() !== before.getUTCMonth()) starts.push([w - skip, sunday.getUTCMonth()]);
+    let col = '';
+    for (let d = 0; d < 7; d++) {
+      const day = first + (w * 7 + d) * DAY;
+      if (day < start || day > stop) continue;
+      col += `<rect x="${r(x)}" y="${r(top + d * pitch)}" width="${r(cell)}" height="${r(cell)}" rx="${r(cell * 0.24)}"/>`;
+    }
+    cells += `<g class="col" style="animation-delay:${r(((w - skip) / n) * secs * 0.6)}s">${col}</g>`;
+  }
+  const labels = starts.filter(([i], k) => i < n - 1 && (!starts[k + 1] || starts[k + 1][0] - i > 2)).map(([i, m]) => t(left + i * pitch, top - 9, months[m], phone ? 16 : 15, C.dim)).join('');
+  const days = phone ? '' : [[1, 'Mon'], [3, 'Wed'], [5, 'Fri']].map(([d, s]) => t(14, top + d * pitch + cell - 1, s, 14, C.dim)).join('');
+  const head = phone
+    ? t(14, 38, `${streak}-DAY LEETCODE STREAK`, 27, '#4fe08b', bold) + t(14, 66, `Active on ${active} of the last 365 days`, 18, '#fff')
+    : t(16, 42, `${streak}-DAY LEETCODE STREAK`, 29, '#4fe08b', bold) + t(W - 16, 41, `Active on ${active} of the last 365 days`, 20, '#fff', end);
+  return svg(W, H, `${streak}-day longest streak on LeetCode, active on ${active} of the last 365 days, checked on ${niceDate(checked, 'long')}`,
+    `.col{fill:#1f9d57;animation:glow ${secs}s ease-in-out infinite}@keyframes glow{0%,22%,100%{fill:#1f9d57}10%{fill:#7df0ab}}`,
+    `<rect width="${W}" height="${H}" rx="16" fill="${C.ink}"/>${head}${labels}${days}<g>${cells}</g>${t(14, H - 12, phone ? 'One square = one active day' : 'One square for each active day. Longest streak so far.', 13, C.dim)}${t(W - 14, H - 12, 'Checked ' + niceDate(checked, 'short'), 13, C.dim, end)}`);
+};
+
 /* ---------- numbers ---------- */
 const numbers = (list, phone) => {
   const W = phone ? 400 : 846, cols = phone ? 2 : 4, gap = 12, w = (W - gap * (cols - 1)) / cols, h = 128, H = Math.ceil(list.length / cols) * (h + gap) - gap;
@@ -127,7 +158,7 @@ const leet = ({ easy, medium, hard, checked }) => {
   let at = 0;
   const ring = parts.map(([, n, c]) => { const a = (n / total) * len, o = `<circle cx="112" cy="184" r="${R}" fill="none" stroke="${c}" stroke-width="24" stroke-dasharray="${r(a - 4)} ${r(len - a + 4)}" stroke-dashoffset="${r(-at)}" transform="rotate(-90 112 184)"/>`; at += a; return o; }).join('');
   return svg(410, 300, `${total} LeetCode problems solved: ${easy} easy, ${medium} medium, ${hard} hard`, `.ring{animation:in 1.2s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes in{from{transform:rotate(-120deg);opacity:0}}`,
-    panel('LEETCODE PROBLEMS', `Solved by ${checked}`) + `<g class="ring">${ring}</g>${t(112, 192, total, 46, '#fff', mid + ' ' + bold)}${t(112, 214, 'solved', 17, C.dim, mid)}` +
+    panel('LEETCODE PROBLEMS', `Solved by ${niceDate(checked, 'long')}`) + `<g class="ring">${ring}</g>${t(112, 192, total, 46, '#fff', mid + ' ' + bold)}${t(112, 214, 'solved', 17, C.dim, mid)}` +
     parts.map(([n, v, c], i) => `<rect x="228" y="${112 + i * 54}" width="14" height="34" rx="7" fill="${c}"/>${t(254, 137 + i * 54, v, 30, '#fff', bold)}${t(314, 136 + i * 54, n, 19, C.dim)}`).join(''));
 };
 
@@ -166,7 +197,7 @@ if (process.argv[2] === 'assets') {
   await save('assets', {
     ...Object.fromEntries(skills.map((s) => ['skills-' + s.id, skillCoach(s)])),
     ...Object.fromEntries(buttons.map((b) => ['link-' + b[1], button(b)])),
-    leetcode: leet(leetcode), route: routeMap(route, false), 'route-phone': routeMap(route, true), headline: headline(typed, false), 'headline-phone': headline(typed, true),
+    leetcode: leet(leetcode), 'leetcode-year': leetYear(leetcode, false), 'leetcode-year-phone': leetYear(leetcode, true), route: routeMap(route, false), 'route-phone': routeMap(route, true), headline: headline(typed, false), 'headline-phone': headline(typed, true),
   });
 } else {
   const query = `{user(login:"IdealAnkit"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionLevel}}}}

@@ -2,6 +2,8 @@
 
 <p align="center"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/IdealAnkit/IdealAnkit/output/commits-phone.svg"><img src="https://raw.githubusercontent.com/IdealAnkit/IdealAnkit/output/commits.svg" alt="My commit history for the last 12 months" width="846"></picture></p>
 
+<p align="center"><a href="https://leetcode.com/u/IdealAnkit/"><picture><source media="(max-width: 600px)" srcset="assets/leetcode-year-phone.svg"><img src="assets/leetcode-year.svg" alt="570-day longest streak on LeetCode, active on 365 of the last 365 days" width="846"></picture></a></p>
+
 # Hi, I'm Ankit
 
 I build web apps, mobile apps, APIs and AI features, then put them online and keep them running. I work as a Software Developer at Pashupatastra Solutions.
@@ -45,7 +47,7 @@ Click a picture to open the project.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/IdealAnkit/IdealAnkit/output/languages.svg" alt="Languages in my public projects" width="410">
-<a href="https://leetcode.com/u/IdealAnkit/"><img src="assets/leetcode.svg" alt="874 LeetCode problems solved: 219 easy, 474 medium, 181 hard" width="410"></a>
+<a href="https://leetcode.com/u/IdealAnkit/"><img src="assets/leetcode.svg" alt="875 LeetCode problems solved: 220 easy, 474 medium, 181 hard" width="410"></a>
 </p>
 
 <p align="center"><picture><source media="(max-width: 600px)" srcset="assets/route-phone.svg"><img src="assets/route.svg" alt="My route: started B.Tech in 2022, top 1% in the NPTEL Java course, full-stack training at NIELIT Patna, Technical Intern at the Government of Bihar, graduated with CGPA 8.79, Software Developer at Pashupatastra Solutions since June 2026" width="846"></picture></p>
