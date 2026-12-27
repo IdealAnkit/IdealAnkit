@@ -20,8 +20,8 @@ export const route = [
   ['Jun 2026', 'Software Developer', 'Pashupatastra Solutions'],
 ];
 
-// Copied by hand from leetcode.com/u/IdealAnkit. active = active days in the year that ends on the checked date.
-export const leetcode = { easy: 220, medium: 474, hard: 181, streak: 570, active: 365, checked: '2026-12-27' };
+// Copied by hand from leetcode.com/u/IdealAnkit on 27 December 2026. Shown with a plus sign, because it grows every day.
+export const leetcode = { easy: 220, medium: 474, hard: 181 };
 export const live = 5; // projects anyone can open and use
 export const certificates = 26; // on idealankit.me with a link to the proof
 export const typed = ['Web apps people can use', 'Mobile apps in React Native', 'APIs with FastAPI and Node.js', 'AI that shows its sources', 'Sites that stay online'];
