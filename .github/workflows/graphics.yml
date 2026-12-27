@@ -1,0 +1,39 @@
+# Redraws the commit history, numbers and languages once a day.
+# The pictures go to the "output" branch as a single commit, so they never add to my contribution count.
+name: Update profile graphics
+
+on:
+  schedule:
+    - cron: '47 18 * * *' # 00:17 in India
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/**', '.github/workflows/graphics.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: graphics
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/graphics.mjs daily
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish to the output branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd dist
+          git init -q -b output
+          git config user.name IdealAnkit
+          git config user.email mrankitkumar1530@gmail.com
+          git add .
+          git commit -qm "Update profile graphics"
+          git push -qf "https://x-access-token:$GITHUB_TOKEN@github.com/$GITHUB_REPOSITORY.git" output

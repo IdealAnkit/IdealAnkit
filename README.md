@@ -1,44 +1,53 @@
-<a href="https://idealankit.me"><img src="https://idealankit.me/og/home.png" alt="Ankit Kumar, Software Developer and AI Engineer from Bihar, India. Portfolio at idealankit.me" width="100%"></a>
+<p align="center"><a href="https://idealankit.me"><img src="assets/banner.png" alt="Ankit Kumar, Software Developer and AI Engineer from Bihar, India. Portfolio at idealankit.me" width="846"></a></p>
 
 # Hi, I'm Ankit
 
 I build web apps, mobile apps, APIs and AI features, then put them online and keep them running. I work as a Software Developer at Pashupatastra Solutions.
 
-[**Portfolio**](https://idealankit.me) · [LinkedIn](https://www.linkedin.com/in/idealankit/) · [LeetCode](https://leetcode.com/u/IdealAnkit/) · [Email](mailto:mrankitkumar1530@gmail.com)
+<p align="center">
+<a href="https://idealankit.me"><img src="assets/link-site.svg" alt="Portfolio: idealankit.me" height="44"></a>
+<a href="https://www.linkedin.com/in/idealankit/"><img src="assets/link-linkedin.svg" alt="LinkedIn" height="44"></a>
+<a href="https://leetcode.com/u/IdealAnkit/"><img src="assets/link-leetcode.svg" alt="LeetCode" height="44"></a>
+<a href="mailto:mrankitkumar1530@gmail.com"><img src="assets/link-gmail.svg" alt="Email" height="44"></a>
+</p>
 
-## Try these projects
+<p align="center"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/IdealAnkit/IdealAnkit/output/commits-phone.svg"><img src="https://raw.githubusercontent.com/IdealAnkit/IdealAnkit/output/commits.svg" alt="My commit history for the last 12 months" width="846"></picture></p>
 
-All five are live, so you can open them and try them.
+<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/headline-phone.svg"><img src="assets/headline.svg" alt="I build web apps, mobile apps, APIs and AI features" width="846"></picture></p>
 
-| Project | What it does | Built with |
-|---|---|---|
-| **CortexAI Agent**<br>[Live](https://cortex-ai-agent-delta.vercel.app) · [Code](https://github.com/IdealAnkit/CortexAI-Agent) | Chats, reads your PDFs and shows the page each answer came from. Can also search the web and do sums. | React, TypeScript, FastAPI, LangGraph, pgvector |
-| **ERP Graph Explorer**<br>[Live](https://dodge-ai-task-erp-graph-explorer.vercel.app) · [Code](https://github.com/IdealAnkit/DODGE_AI_task_ERP_Graph_Explorer) | A map of 580 linked SAP order records. Ask in plain English, and it writes the SQL. | React Flow, Node.js, PostgreSQL, Gemini |
-| **World Chat**<br>[Live](https://world-chat-kla6.onrender.com) · [Code](https://github.com/IdealAnkit/World_Chat_Real-time_Global_Chat_Application) | A chat room where messages, typing and the online list update instantly. | FastAPI, WebSockets, MongoDB, JWT |
-| **MyNotes**<br>[Live](https://mynotes-fastapi.vercel.app) · [Code](https://github.com/IdealAnkit/FastAPI-MyNotes) | A small notes app. Every visitor gets a private notebook. | FastAPI, Jinja2, PostgreSQL |
-| **Land Records AI Assistant**<br>[Live](https://revenue-land-reforms-department-ai.vercel.app) · [Code](https://github.com/IdealAnkit/Revenue_-_Land_Reforms_Department_AI_Assistant_ChatBOT) | A demo that explains Bihar land topics in simple words. You need your own free Gemini key. | React, Node.js, Express, Gemini |
+<p align="center"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/IdealAnkit/IdealAnkit/output/numbers-phone.svg"><img src="https://raw.githubusercontent.com/IdealAnkit/IdealAnkit/output/numbers.svg" alt="Live projects, public repositories, LeetCode problems solved and certificates" width="846"></picture></p>
 
-## More work
+## Projects
 
-- [**Multi-Face Attendance**](https://github.com/IdealAnkit/Multi-Face-Recognition-System): recognises several faces in one camera frame. An early version won third prize at the District Science Fair 2025 in Purnea.
-- [**Aerial Watch**](https://github.com/IdealAnkit/Aerial-Watch-Drone-Based-Intruder-Detection-System): finds people in overhead video with YOLOv8 and saves a snapshot.
-- [**TimeKeeper**](https://github.com/IdealAnkit/Timekeeper): a React Native app that counts up from a date or down to one.
-- [**TCP Chat in C**](https://github.com/IdealAnkit/TCP-Chat-Application): a client and server on raw sockets, with no framework.
+Click a picture to open the project.
 
-## What I work with
+<p align="center">
+<a href="https://cortex-ai-agent-delta.vercel.app"><img src="assets/project-cortexai-agent.png" alt="CortexAI Agent: chats, reads your PDFs and shows the page each answer came from" width="275"></a>
+<a href="https://dodge-ai-task-erp-graph-explorer.vercel.app"><img src="assets/project-erp-graph-explorer.png" alt="ERP Graph Explorer: a map of 580 linked SAP order records you can question in plain English" width="275"></a>
+<a href="https://world-chat-kla6.onrender.com"><img src="assets/project-world-chat.png" alt="World Chat: a real-time chat room" width="275"></a>
+<a href="https://mynotes-fastapi.vercel.app"><img src="assets/project-mynotes.png" alt="MyNotes: a small notes app with a private notebook for every visitor" width="275"></a>
+<a href="https://revenue-land-reforms-department-ai.vercel.app"><img src="assets/project-land-records-ai-assistant.png" alt="Land Records AI Assistant: a demo that explains Bihar land topics in simple words" width="275"></a>
+<a href="https://idealankit.me/projects/multi-face-recognition-attendance/"><img src="assets/project-multi-face-recognition-attendance.png" alt="Multi-Face Attendance: recognises several faces in one camera frame" width="275"></a>
+</p>
 
-- **AI features**: RAG, tool-using agents, LangChain, LangGraph, Gemini, pgvector, Whisper
-- **Backend**: Python, FastAPI, Node.js, Express, WebSockets, JWT
-- **Web and mobile**: React, React Native, TypeScript, JavaScript, Tailwind CSS, Astro
-- **Machine learning**: PyTorch, TensorFlow, scikit-learn, OpenCV
-- **Databases**: PostgreSQL, MongoDB, MySQL
-- **Deployment**: Docker, Nginx, Ubuntu, AWS, GitHub Actions, Vercel
+<p align="center">Code: <a href="https://github.com/IdealAnkit/CortexAI-Agent">CortexAI</a> · <a href="https://github.com/IdealAnkit/DODGE_AI_task_ERP_Graph_Explorer">ERP Graph Explorer</a> · <a href="https://github.com/IdealAnkit/World_Chat_Real-time_Global_Chat_Application">World Chat</a> · <a href="https://github.com/IdealAnkit/FastAPI-MyNotes">MyNotes</a> · <a href="https://github.com/IdealAnkit/Revenue_-_Land_Reforms_Department_AI_Assistant_ChatBOT">Land Records AI</a> · <a href="https://github.com/IdealAnkit/Multi-Face-Recognition-System">Multi-Face Attendance</a></p>
 
-## Background
+## Skills
 
-- B.Tech in Computer Science and Engineering, 2026, CGPA 8.79
-- 874 LeetCode problems solved (December 2026)
-- Top 1% in the NPTEL Programming in Java course, IIT Kharagpur
-- Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate
+<p align="center">
+<img src="assets/skills-ai.svg" alt="Generative AI: RAG, AI agents, tool calling, Gemini, LangChain, LangGraph, pgvector, Whisper" width="410">
+<img src="assets/skills-backend.svg" alt="Backend and APIs: Python, FastAPI, Node.js, Express, WebSockets, streaming, JWT, microservices" width="410">
+<img src="assets/skills-apps.svg" alt="Web and mobile: React, React Native, TypeScript, JavaScript, Tailwind CSS, React Flow, Expo, Astro" width="410">
+<img src="assets/skills-ml.svg" alt="Machine learning: PyTorch, TensorFlow, scikit-learn, OpenCV, YOLOv8, FaceNet, pandas, NumPy" width="410">
+<img src="assets/skills-data.svg" alt="Databases: PostgreSQL, MongoDB, MySQL, SQLite, SQL, Neon" width="410">
+<img src="assets/skills-deploy.svg" alt="Deployment: Docker, AWS, Ubuntu, Nginx, GitHub Actions, Vercel, Render, Git" width="410">
+</p>
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/IdealAnkit/IdealAnkit/output/languages.svg" alt="Languages in my public projects" width="410">
+<a href="https://leetcode.com/u/IdealAnkit/"><img src="assets/leetcode.svg" alt="874 LeetCode problems solved: 219 easy, 474 medium, 181 hard" width="410"></a>
+</p>
+
+<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/route-phone.svg"><img src="assets/route.svg" alt="My route: started B.Tech in 2022, top 1% in the NPTEL Java course, full-stack training at NIELIT Patna, Technical Intern at the Government of Bihar, graduated with CGPA 8.79, Software Developer at Pashupatastra Solutions since June 2026" width="846"></picture></p>
 
 Want to talk about a project? [Write to me here](https://idealankit.me/contact/).
